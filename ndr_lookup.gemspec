@@ -2,6 +2,9 @@ lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require 'ndr_lookup/version'
 
+# We list development dependencies for all Rails versions here.
+# Rails version-specific dependencies can go in the relevant Gemfile.
+# rubocop:disable Gemspec/DevelopmentDependencies
 Gem::Specification.new do |spec|
   spec.name          = 'ndr_lookup'
   spec.version       = NdrLookup::VERSION
@@ -22,15 +25,16 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'activeresource', '>= 6.0', '< 7'
-  spec.add_dependency 'activesupport', '>= 7.1', '< 8.1'
+  spec.add_dependency 'activesupport', '>= 7.1', '< 8.2'
   spec.add_dependency 'httpi', '~> 4.0'
   spec.add_dependency 'rubyntlm', '~> 0.6'
 
-  spec.add_development_dependency 'bundler', '~> 2.0'
-  spec.add_development_dependency 'minitest', '~> 5.0'
+  spec.add_development_dependency 'bundler', '>= 2.0', '< 5.0'
+  spec.add_development_dependency 'minitest', '>= 5.0.0'
   spec.add_development_dependency 'ndr_dev_support', '>= 6.0', '< 8.0'
   spec.add_development_dependency 'rake', '>= 12.3.3'
   spec.add_development_dependency 'webmock'
 
-  spec.required_ruby_version = '>= 3.2'
+  spec.required_ruby_version = '>= 3.3'
 end
+# rubocop:enable Gemspec/DevelopmentDependencies

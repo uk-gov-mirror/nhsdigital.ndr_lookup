@@ -1,4 +1,6 @@
 ## [Unreleased]
+### Fixed
+* Support Ruby 4.0, Rails 8.1. Drop support for Ruby 3.2
 
 ## 0.3.1 / 2026-03-05
 ### Fixed
